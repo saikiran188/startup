@@ -3,7 +3,7 @@ import { servicesData } from '@/lib/data/services';
 import { blogsData } from '@/lib/data/blogs';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://novanestdigital.com';
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://startup-theta-five.vercel.app';
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${baseUrl}`, lastModified: new Date(), changeFrequency: 'daily', priority: 1.0 },
