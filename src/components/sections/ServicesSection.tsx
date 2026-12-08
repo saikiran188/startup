@@ -1,0 +1,127 @@
+'use client';
+
+import React from 'react';
+import Link from 'next/link';
+import { servicesData } from '@/lib/data/services';
+import { IconRenderer } from '../ui/IconRenderer';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { Tilt3DCard } from '../ui/Tilt3DCard';
+import { Reveal3D } from '../ui/MotionPrimitives';
+import { MousePresenter } from '../ui/MousePresenter';
+
+export const ServicesSection = () => {
+  return (
+    <section className="py-24 relative bg-transparent">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
+        {/* Section Header */}
+        <MousePresenter
+          align="left"
+          label="DG Guide • 6 Core Divisions"
+          message="Explore our six specialized divisions — move your mouse over any card for quick deliverables!"
+        />
+        <Reveal3D className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+          <div className="max-w-2xl">
+            <span className="text-xs uppercase tracking-widest font-semibold text-orange-700 bg-orange-50 px-3 py-1 rounded-full border border-orange-200">
+              Complete Capabilities
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-3">
+              Comprehensive Digital &amp; IT Services
+            </h2>
+            <p className="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
+              From startups building their initial MVP to enterprises scaling mission-critical systems, our six core service divisions deliver end-to-end excellence.
+            </p>
+          </div>
+
+          <Link
+            href="/services"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-orange-600 hover:text-orange-500 transition-colors"
+          >
+            View All Detailed Services <ArrowRight className="w-4 h-4" />
+          </Link>
+        </Reveal3D>
+
+        {/* 6 Major Service Cards in 3x2 Grid with 3D Tilt */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {servicesData.map((service, index) => (
+            <Reveal3D key={service.id} delay={index * 0.07}>
+              <Tilt3DCard
+                glareColor="rgba(234, 88, 12, 0.12)"
+                className="rounded-2xl glass-card p-7 flex flex-col justify-between"
+                hoverInfo={{
+                  badge: service.category,
+                  title: service.title,
+                  description: service.tagline,
+                  highlights: service.deliverables.slice(0, 3),
+                  hint: 'Click "Learn More" or "Get Quote" on this card →'
+                }}
+              >
+                <div style={{ transform: 'translateZ(18px)' }} className="flex-1 flex flex-col justify-between">
+                  <div>
+                    {/* Header with Icon and Category Tag */}
+                    <div className="flex items-center justify-between mb-6">
+                      <div className="w-12 h-12 rounded-xl bg-orange-50 border border-orange-200 text-orange-600 flex items-center justify-center shadow-sm">
+                        <IconRenderer name={service.icon} className="w-6 h-6" />
+                      </div>
+                      <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md border border-slate-200">
+                        {service.category}
+                      </span>
+                    </div>
+
+                    {/* Title & Tagline */}
+                    <h3 className="text-xl font-bold text-slate-900">
+                      {service.title}
+                    </h3>
+                    <p className="text-xs text-orange-600 font-semibold mt-1 mb-3">
+                      {service.tagline}
+                    </p>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
+                      {service.shortDescription}
+                    </p>
+
+                    {/* Key Offerings List */}
+                    <div className="space-y-2 mb-8 pt-4 border-t border-slate-100">
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 block mb-2">
+                        Key Offerings:
+                      </span>
+                      {service.keyOfferings.slice(0, 5).map((offering, idx) => (
+                        <div key={idx} className="flex items-start gap-2 text-xs text-slate-700">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-orange-600 shrink-0 mt-0.5" />
+                          <span>{offering}</span>
+                        </div>
+                      ))}
+                      {service.keyOfferings.length > 5 && (
+                        <p className="text-[11px] text-slate-400 italic pl-5">
+                          +{service.keyOfferings.length - 5} more specialized capabilities
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Action Buttons */}
+                  <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <Link
+                      href={`/services/${service.slug}`}
+                      className="text-xs font-semibold text-orange-600 hover:text-slate-900 flex items-center gap-1.5 transition-colors group/link"
+                    >
+                      <span>Learn More</span>
+                      <ArrowRight className="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform" />
+                    </Link>
+
+                    <Link
+                      href={`/request-quote?service=${encodeURIComponent(service.title)}`}
+                      className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-orange-600 hover:text-white text-slate-700 transition-colors border border-slate-200"
+                    >
+                      Get Quote
+                    </Link>
+                  </div>
+                </div>
+              </Tilt3DCard>
+            </Reveal3D>
+          ))}
+        </div>
+
+      </div>
+    </section>
+  );
+};
