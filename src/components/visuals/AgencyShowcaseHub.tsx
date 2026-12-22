@@ -234,14 +234,12 @@ export const WebDesignMockupShowcase = () => {
                     Get Started &rarr;
                   </span>
                 </div>
-                <div className="col-span-5 rounded-xl bg-gradient-to-br from-orange-500/20 to-indigo-500/20 border border-white/10 p-3 space-y-2">
-                  <div className="flex items-center justify-between text-[10px] text-emerald-400 font-semibold">
-                    <span>React / Next.js</span>
-                    <span>99/100</span>
-                  </div>
-                  <div className="h-14 rounded-lg bg-slate-950/80 border border-white/10 flex items-center justify-center">
-                    <Code2 className="w-6 h-6 text-orange-400" />
-                  </div>
+                <div className="col-span-5 rounded-xl overflow-hidden border border-white/10 bg-slate-950 h-28 relative">
+                  <img
+                    src="/images/projects-showcase.jpg"
+                    alt="DG Multi-Device Web & SaaS Mockup"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
               </div>
             </div>

@@ -231,10 +231,12 @@ export const HeroSection = () => {
 
                   {/* Right Visual Block + Floating Growth Card */}
                   <div className="col-span-12 sm:col-span-5 relative">
-                    <div className="h-36 sm:h-40 rounded-[28px] bg-gradient-to-br from-sky-100 via-orange-100 to-orange-200 overflow-hidden relative flex items-end p-3">
-                      {/* Architectural Abstract Shapes */}
-                      <div className="w-20 h-28 bg-gradient-to-t from-orange-600 to-orange-400 rounded-tr-2xl shadow-lg transform -skew-y-6" />
-                      <div className="w-12 h-20 bg-gradient-to-t from-amber-500 to-orange-300 rounded-t-xl ml-1 opacity-85" />
+                    <div className="h-36 sm:h-40 rounded-[24px] overflow-hidden border border-orange-200/80 shadow-md relative bg-orange-50">
+                      <img
+                        src="/images/hero-agency.jpg"
+                        alt="DG Digital Growth Analytics & Web Studio"
+                        className="w-full h-full object-cover"
+                      />
                     </div>
 
                     {/* Floating Sparkline Card */}
