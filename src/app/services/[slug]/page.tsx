@@ -16,6 +16,12 @@ import {
   Calendar
 } from 'lucide-react';
 import { companyConfig, getWhatsAppRedirectUrl } from '@/lib/data/company';
+import {
+  ServiceStackShowcase,
+  WebDesignMockupShowcase,
+  MobileAppRibbonShowcase,
+  DigitalMarketingOrbitShowcase,
+} from '@/components/visuals/AgencyShowcaseHub';
 
 interface Props {
   params: { slug: string };
@@ -110,6 +116,19 @@ export default function ServiceDetailPage({ params }: Props) {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Tailored Interactive Visual Showcase for This Service */}
+        <div>
+          {service.slug === 'digital-marketing-seo' && <DigitalMarketingOrbitShowcase />}
+          {service.slug === 'website-development' && <WebDesignMockupShowcase />}
+          {(service.slug === 'it-software-development' || service.slug === 'freelancing-project-development') && (
+            <MobileAppRibbonShowcase />
+          )}
+          {service.slug !== 'digital-marketing-seo' &&
+            service.slug !== 'website-development' &&
+            service.slug !== 'it-software-development' &&
+            service.slug !== 'freelancing-project-development' && <ServiceStackShowcase />}
         </div>
 
         {/* Detailed Grid: Key Offerings & Deliverables */}

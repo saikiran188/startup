@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { servicesData } from '@/lib/data/services';
 import { IconRenderer } from '../ui/IconRenderer';
@@ -8,8 +8,15 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { Tilt3DCard } from '../ui/Tilt3DCard';
 import { Reveal3D } from '../ui/MotionPrimitives';
 import { MousePresenter } from '../ui/MousePresenter';
+import {
+  ServiceStackShowcase,
+  WebDesignMockupShowcase,
+  MobileAppRibbonShowcase,
+  DigitalMarketingOrbitShowcase,
+} from '../visuals/AgencyShowcaseHub';
 
 export const ServicesSection = () => {
+  const [activeShowcase, setActiveShowcase] = useState<'stack' | 'web' | 'mobile' | 'marketing'>('stack');
   const serviceVisuals: Record<string, string> = {
     'digital-marketing': '/images/digital-marketing-visual.svg',
     'website-development': '/images/web-software-visual.svg',
@@ -137,6 +144,45 @@ export const ServicesSection = () => {
               </Tilt3DCard>
             </Reveal3D>
           ))}
+        </div>
+
+        {/* Interactive Visual Showcase Tabs (Inspired by Top Agency Layouts) */}
+        <div className="mt-20 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-widest text-orange-600">
+                Interactive Solution Previews
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+                See How We Build &amp; Scale Your Brand
+              </h3>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {[
+                { id: 'stack', label: 'Growth Stack' },
+                { id: 'web', label: 'Web Design' },
+                { id: 'mobile', label: 'Mobile & SaaS' },
+                { id: 'marketing', label: 'Marketing Hub' },
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveShowcase(tab.id as typeof activeShowcase)}
+                  className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
+                    activeShowcase === tab.id
+                      ? 'bg-orange-600 text-white shadow-md shadow-orange-600/25'
+                      : 'bg-white text-slate-600 border border-slate-200 hover:border-orange-300'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {activeShowcase === 'stack' && <ServiceStackShowcase />}
+          {activeShowcase === 'web' && <WebDesignMockupShowcase />}
+          {activeShowcase === 'mobile' && <MobileAppRibbonShowcase />}
+          {activeShowcase === 'marketing' && <DigitalMarketingOrbitShowcase />}
         </div>
 
       </div>

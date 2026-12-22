@@ -6,6 +6,7 @@ import { IconRenderer } from '@/components/ui/IconRenderer';
 import { ArrowRight, CheckCircle2, ShieldCheck, Sparkles } from 'lucide-react';
 import { companyConfig } from '@/lib/data/company';
 import { Tilt3DCard } from '@/components/ui/Tilt3DCard';
+import { ServiceStackShowcase } from '@/components/visuals/AgencyShowcaseHub';
 
 export const metadata: Metadata = {
   title: `Our Services | ${companyConfig.companyName}`,
@@ -38,6 +39,9 @@ export default function ServicesPage() {
             We provide deep technical expertise and creative production across six dedicated divisions. Click any service to explore detailed deliverables, technologies, and methodologies.
           </p>
         </div>
+
+        {/* Interactive Growth Stack Visual */}
+        <ServiceStackShowcase />
 
         {/* Services Full List */}
         <div className="space-y-12">
