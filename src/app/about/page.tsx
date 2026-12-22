@@ -63,7 +63,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 rounded-2xl overflow-hidden border border-slate-200 bg-orange-50/40">
               <img
-                src="/images/about-studio-visual.svg"
+                src="/images/hero-agency.jpg"
                 alt="DG Digital Growth Studio & Collaboration"
                 className="w-full h-72 sm:h-80 object-cover"
               />

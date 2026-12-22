@@ -15,12 +15,12 @@ export const metadata: Metadata = {
 
 export default function ServicesPage() {
   const serviceVisuals: Record<string, string> = {
-    'digital-marketing': '/images/digital-marketing-visual.svg',
-    'website-development': '/images/web-software-visual.svg',
-    'software-development': '/images/ai-automation-visual.svg',
-    'freelance-projects': '/images/freelance-mvp-visual.svg',
-    'it-support': '/images/it-support-visual.svg',
-    'video-creative': '/images/creative-video-visual.svg',
+    'digital-marketing': '/images/digital-marketing.jpg',
+    'website-development': '/images/projects-showcase.jpg',
+    'software-development': '/images/ai-software.jpg',
+    'freelance-projects': '/images/projects-showcase.jpg',
+    'it-support': '/images/process-workflow.jpg',
+    'video-creative': '/images/hero-agency.jpg',
   };
 
   return (

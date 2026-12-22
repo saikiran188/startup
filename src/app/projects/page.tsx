@@ -32,11 +32,11 @@ export default function ProjectsPage() {
   ];
 
   const projectVisuals: Record<string, string> = {
-    web: '/images/web-software-visual.svg',
-    marketing: '/images/digital-marketing-visual.svg',
-    software: '/images/freelance-mvp-visual.svg',
-    ai: '/images/ai-automation-visual.svg',
-    creative: '/images/creative-video-visual.svg',
+    web: '/images/projects-showcase.jpg',
+    marketing: '/images/digital-marketing.jpg',
+    software: '/images/process-workflow.jpg',
+    ai: '/images/ai-software.jpg',
+    creative: '/images/hero-agency.jpg',
   };
 
   const filtered =
