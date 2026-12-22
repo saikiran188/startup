@@ -28,6 +28,30 @@ export default function ProcessPage() {
           </p>
         </div>
 
+        {/* Process 3D Visual Banner */}
+        <div className="rounded-3xl bg-white border border-slate-200 p-4 sm:p-6 shadow-sm">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 rounded-2xl overflow-hidden border border-slate-200 bg-orange-50/40">
+              <img
+                src="/images/process-workflow.jpg"
+                alt="DG 7-Step Agile Delivery Workflow"
+                className="w-full h-64 sm:h-72 object-cover"
+              />
+            </div>
+            <div className="lg:col-span-5 space-y-3 p-2">
+              <span className="text-xs font-bold uppercase tracking-widest text-orange-600">
+                Predictable Execution
+              </span>
+              <h2 className="text-2xl font-extrabold text-slate-900">
+                Milestone-Driven Transparency From Day 1
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Every phase produces a verifiable deliverable—from wireframes and architecture specs to staging builds and production cloud launches.
+              </p>
+            </div>
+          </div>
+        </div>
+
         {/* Steps List */}
         <div className="space-y-8">
           {processSteps.map((step) => (

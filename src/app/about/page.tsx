@@ -58,6 +58,37 @@ export default function AboutPage() {
           </p>
         </div>
 
+        {/* Studio Visual Showcase */}
+        <div className="rounded-3xl bg-white border border-slate-200 p-4 sm:p-6 shadow-sm overflow-hidden">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 rounded-2xl overflow-hidden border border-slate-200 bg-orange-50/40">
+              <img
+                src="/images/about-studio-visual.svg"
+                alt="DG Digital Growth Studio & Collaboration"
+                className="w-full h-72 sm:h-80 object-cover"
+              />
+            </div>
+            <div className="lg:col-span-5 space-y-4 p-2 sm:p-4">
+              <span className="text-xs font-bold uppercase tracking-widest text-orange-600">
+                Inside DG Studio
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
+                Strategy, Engineering &amp; Creative Production Under One Roof
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                From Pragati Nagar, Hyderabad to international clients worldwide, our multidisciplinary team combines conversion-focused UI/UX, scalable full-stack engineering, and performance marketing.
+              </p>
+              <div className="flex flex-wrap gap-2 pt-1">
+                {['UI/UX Studio', 'Full-Stack Labs', 'AI Automation', 'Growth Marketing'].map((tag) => (
+                  <span key={tag} className="px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 text-orange-700 border border-orange-200">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* Mission & Vision Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div className="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-4">

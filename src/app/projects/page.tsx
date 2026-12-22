@@ -31,6 +31,14 @@ export default function ProjectsPage() {
     { id: 'creative', label: 'Creative Production' },
   ];
 
+  const projectVisuals: Record<string, string> = {
+    web: '/images/web-software-visual.svg',
+    marketing: '/images/digital-marketing-visual.svg',
+    software: '/images/freelance-mvp-visual.svg',
+    ai: '/images/ai-automation-visual.svg',
+    creative: '/images/creative-video-visual.svg',
+  };
+
   const filtered =
     activeCategory === 'all'
       ? projectsData
@@ -202,31 +210,43 @@ export default function ProjectsPage() {
                   className="rounded-3xl bg-white border border-slate-200 p-6 sm:p-10 shadow-xl space-y-6"
                 >
                   {/* Slide Header */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200">
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2 mb-2">
-                        <span className="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-orange-50 text-orange-700 border border-orange-200">
-                          {activeProject.categoryLabel}
-                        </span>
-                        <span className="text-xs text-slate-500 font-medium">
-                          Sector: {activeProject.clientIndustry}
-                        </span>
-                        <span className="text-[11px] font-mono text-slate-400">
-                          &bull; Slide 0{currentSlide + 1} / 0{filtered.length}
-                        </span>
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pb-5 border-b border-slate-200">
+                    <div className="lg:col-span-7 flex flex-col justify-between gap-4">
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2 mb-2">
+                          <span className="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-orange-50 text-orange-700 border border-orange-200">
+                            {activeProject.categoryLabel}
+                          </span>
+                          <span className="text-xs text-slate-500 font-medium">
+                            Sector: {activeProject.clientIndustry}
+                          </span>
+                          <span className="text-[11px] font-mono text-slate-400">
+                            &bull; Slide 0{currentSlide + 1} / 0{filtered.length}
+                          </span>
+                        </div>
+                        <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                          {activeProject.title}
+                        </h2>
                       </div>
-                      <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-                        {activeProject.title}
-                      </h2>
+
+                      <div>
+                        <Link
+                          href={`/request-quote?service=${encodeURIComponent(activeProject.categoryLabel)}`}
+                          className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-orange-600 hover:bg-orange-500 text-white text-xs font-semibold rounded-xl shadow-md shadow-orange-600/20 transition-all"
+                        >
+                          <span>Build Similar Project</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </Link>
+                      </div>
                     </div>
 
-                    <Link
-                      href={`/request-quote?service=${encodeURIComponent(activeProject.categoryLabel)}`}
-                      className="shrink-0 px-5 py-2.5 bg-orange-600 hover:bg-orange-500 text-white text-xs font-semibold rounded-xl shadow-md shadow-orange-600/20 transition-all inline-flex items-center gap-1.5"
-                    >
-                      <span>Build Similar Project</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
+                    <div className="lg:col-span-5 rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 h-44">
+                      <img
+                        src={projectVisuals[activeProject.category] || '/images/projects-showcase.jpg'}
+                        alt={activeProject.title}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
                   </div>
 
                   {/* Challenge & Solution */}

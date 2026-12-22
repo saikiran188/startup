@@ -10,6 +10,15 @@ import { Reveal3D } from '../ui/MotionPrimitives';
 import { MousePresenter } from '../ui/MousePresenter';
 
 export const ServicesSection = () => {
+  const serviceVisuals: Record<string, string> = {
+    'digital-marketing': '/images/digital-marketing-visual.svg',
+    'website-development': '/images/web-software-visual.svg',
+    'software-development': '/images/ai-automation-visual.svg',
+    'freelance-projects': '/images/freelance-mvp-visual.svg',
+    'it-support': '/images/it-support-visual.svg',
+    'video-creative': '/images/creative-video-visual.svg',
+  };
+
   return (
     <section className="py-24 relative bg-transparent">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -58,6 +67,15 @@ export const ServicesSection = () => {
               >
                 <div style={{ transform: 'translateZ(18px)' }} className="flex-1 flex flex-col justify-between">
                   <div>
+                    {/* Visual Banner */}
+                    <div className="mb-5 rounded-xl overflow-hidden border border-slate-200/80 bg-slate-50 h-40">
+                      <img
+                        src={serviceVisuals[service.id] || '/images/web-software-visual.svg'}
+                        alt={service.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+
                     {/* Header with Icon and Category Tag */}
                     <div className="flex items-center justify-between mb-6">
                       <div className="w-12 h-12 rounded-xl bg-orange-50 border border-orange-200 text-orange-600 flex items-center justify-center shadow-sm">

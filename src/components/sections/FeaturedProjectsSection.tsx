@@ -21,6 +21,14 @@ export const FeaturedProjectsSection = () => {
     { id: 'creative', label: 'Creative Production' }
   ];
 
+  const projectVisuals: Record<string, string> = {
+    web: '/images/web-software-visual.svg',
+    marketing: '/images/digital-marketing-visual.svg',
+    software: '/images/freelance-mvp-visual.svg',
+    ai: '/images/ai-automation-visual.svg',
+    creative: '/images/creative-video-visual.svg',
+  };
+
   const filteredProjects =
     activeCategory === 'all'
       ? projectsData
@@ -89,20 +97,28 @@ export const FeaturedProjectsSection = () => {
                 >
                   <div style={{ transform: 'translateZ(15px)' }} className="flex-1 flex flex-col justify-between h-full">
                     {/* Visual Thumbnail Area */}
-                    <div className="relative h-44 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-6 flex flex-col justify-between border-b border-slate-200">
-                      <div className="flex items-center justify-between">
-                        <span className="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-orange-500/20 text-orange-300 border border-orange-400/30">
-                          {project.categoryLabel}
-                        </span>
-                        <span className="text-[11px] text-slate-300 font-medium">
-                          {project.clientIndustry}
-                        </span>
-                      </div>
+                    <div className="relative h-48 overflow-hidden border-b border-slate-200 bg-slate-900">
+                      <img
+                        src={projectVisuals[project.category] || '/images/projects-showcase.jpg'}
+                        alt={project.title}
+                        className="absolute inset-0 w-full h-full object-cover opacity-90"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-slate-950/20" />
+                      <div className="relative z-10 h-full p-5 flex flex-col justify-between">
+                        <div className="flex items-center justify-between">
+                          <span className="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-orange-600/90 text-white shadow-sm">
+                            {project.categoryLabel}
+                          </span>
+                          <span className="text-[11px] text-white font-medium bg-slate-900/70 px-2.5 py-0.5 rounded-full backdrop-blur-sm">
+                            {project.clientIndustry}
+                          </span>
+                        </div>
 
-                      <div>
-                        <h3 className="text-lg font-bold text-white line-clamp-2">
-                          {project.title}
-                        </h3>
+                        <div>
+                          <h3 className="text-lg font-bold text-white line-clamp-2 drop-shadow-sm">
+                            {project.title}
+                          </h3>
+                        </div>
                       </div>
                     </div>
 

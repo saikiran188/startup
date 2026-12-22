@@ -97,8 +97,17 @@ export const WorkingProcessSection = () => {
                   </div>
                 </div>
 
-                {/* Right side box: Deliverable Badge */}
-                <div className="lg:col-span-5 bg-slate-50 rounded-2xl p-6 border border-slate-200 space-y-4 shadow-inner">
+                {/* Right side box: Deliverable Badge + 3D Workflow Visual */}
+                <div className="lg:col-span-5 space-y-4">
+                  <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-sm h-40 bg-orange-50/40">
+                    <img
+                      src="/images/process-workflow.jpg"
+                      alt="DG 7-Step Agile Delivery Workflow"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+
+                  <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200 space-y-4 shadow-inner">
                   <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-orange-600">
                     <Sparkles className="w-4 h-4" />
                     <span>Phase Deliverable Handover</span>
@@ -116,6 +125,7 @@ export const WorkingProcessSection = () => {
                     >
                       Initiate Step 01 Discovery <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
+                  </div>
                   </div>
                 </div>
               </div>

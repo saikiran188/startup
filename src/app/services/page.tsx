@@ -13,6 +13,15 @@ export const metadata: Metadata = {
 };
 
 export default function ServicesPage() {
+  const serviceVisuals: Record<string, string> = {
+    'digital-marketing': '/images/digital-marketing-visual.svg',
+    'website-development': '/images/web-software-visual.svg',
+    'software-development': '/images/ai-automation-visual.svg',
+    'freelance-projects': '/images/freelance-mvp-visual.svg',
+    'it-support': '/images/it-support-visual.svg',
+    'video-creative': '/images/creative-video-visual.svg',
+  };
+
   return (
     <div className="pt-32 pb-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
@@ -87,8 +96,15 @@ export default function ServicesPage() {
                   </div>
                 </div>
 
-                {/* Right: Deliverables, Technologies & CTA */}
+                {/* Right: Visual, Deliverables, Technologies & CTA */}
                 <div className="lg:col-span-5 bg-slate-50 rounded-2xl p-6 border border-slate-200 space-y-5">
+                  <div className="rounded-xl overflow-hidden border border-slate-200 bg-white h-40">
+                    <img
+                      src={serviceVisuals[service.id] || '/images/web-software-visual.svg'}
+                      alt={service.title}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
                   <div>
                     <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 block mb-2">
                       Standard Deliverables

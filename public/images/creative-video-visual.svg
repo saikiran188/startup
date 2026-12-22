@@ -1,0 +1,23 @@
+<svg viewBox="0 0 600 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="600" height="400" rx="28" fill="#0F172A"/>
+  <circle cx="490" cy="80" r="100" fill="#EA580C" fill-opacity="0.28"/>
+  <circle cx="100" cy="340" r="90" fill="#4F46E5" fill-opacity="0.28"/>
+  <!-- Video Editor Stage -->
+  <rect x="64" y="54" width="350" height="220" rx="20" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+  <circle cx="239" cy="164" r="40" fill="#EA580C"/>
+  <polygon points="229,146 229,182 260,164" fill="#FFFFFF"/>
+  <rect x="86" y="76" width="76" height="20" rx="10" fill="#EA580C" fill-opacity="0.25"/>
+  <circle cx="100" cy="86" r="4" fill="#EF4444"/>
+  <!-- Timeline Tracks -->
+  <rect x="64" y="292" width="472" height="60" rx="14" fill="#1E293B" stroke="#334155"/>
+  <rect x="84" y="308" width="140" height="12" rx="6" fill="#EA580C"/>
+  <rect x="236" y="308" width="190" height="12" rx="6" fill="#4F46E5"/>
+  <rect x="84" y="328" width="260" height="10" rx="5" fill="#10B981"/>
+  <!-- Vertical Reel Card -->
+  <rect x="436" y="54" width="100" height="220" rx="20" fill="#FFFFFF"/>
+  <rect x="448" y="68" width="76" height="130" rx="12" fill="#FFF7ED"/>
+  <circle cx="486" cy="133" r="18" fill="#EA580C"/>
+  <polygon points="481,125 481,141 495,133" fill="#FFFFFF"/>
+  <rect x="448" y="212" width="76" height="10" rx="5" fill="#0F172A"/>
+  <rect x="448" y="230" width="54" height="8" rx="4" fill="#94A3B8"/>
+</svg>

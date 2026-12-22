@@ -45,6 +45,15 @@ export default function ServiceDetailPage({ params }: Props) {
     notFound();
   }
 
+  const serviceVisuals: Record<string, string> = {
+    'digital-marketing': '/images/digital-marketing-visual.svg',
+    'website-development': '/images/web-software-visual.svg',
+    'software-development': '/images/ai-automation-visual.svg',
+    'freelance-projects': '/images/freelance-mvp-visual.svg',
+    'it-support': '/images/it-support-visual.svg',
+    'video-creative': '/images/creative-video-visual.svg',
+  };
+
   return (
     <div className="pt-32 pb-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
@@ -53,7 +62,8 @@ export default function ServiceDetailPage({ params }: Props) {
         <div className="relative rounded-3xl bg-gradient-to-br from-orange-50 via-white to-slate-50 border border-orange-200 p-8 sm:p-14 overflow-hidden shadow-sm">
           <div className="absolute -top-20 -right-20 w-80 h-80 bg-orange-400/10 rounded-full blur-[100px] pointer-events-none" />
           
-          <div className="max-w-3xl space-y-4 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+            <div className="lg:col-span-7 space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-orange-700 text-xs font-semibold">
               <IconRenderer name={service.icon} className="w-3.5 h-3.5" />
               <span>Dedicated Service Division</span>
@@ -87,6 +97,17 @@ export default function ServiceDetailPage({ params }: Props) {
                 <Calendar className="w-3.5 h-3.5 text-orange-600" />
                 <span>Book 30-Min Call</span>
               </Link>
+            </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl overflow-hidden border border-orange-200/80 bg-white shadow-lg">
+                <img
+                  src={serviceVisuals[service.id] || '/images/web-software-visual.svg'}
+                  alt={service.title}
+                  className="w-full h-64 sm:h-72 object-cover"
+                />
+              </div>
             </div>
           </div>
         </div>
